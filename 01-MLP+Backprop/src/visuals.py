@@ -24,4 +24,15 @@ def main():
 
 
 
-main()
+def acc():
+    mlp = MLP()
+    mlp.importWeights()
+    nbrCorr = 0
+    for i in range(len(outputs)):
+        mlp.applyInput(inputs[i])
+        if (mlp.getOutput() == outputs[i]):
+            nbrCorr += 1
+    print(nbrCorr / len(outputs))
+
+
+acc()
