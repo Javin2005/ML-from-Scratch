@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 from mlp import *
 
 
-inputs = np.load("../data/testingData.npy")
-outputs = np.load("../data/testingLabel.npy")
+inputs = np.load("../../data/mnist/testingData.npy")
+outputs = np.load("../../data/mnist/testingLabel.npy")
 
 def main():
     mlp = MLP()
@@ -35,4 +35,4 @@ def acc():
     print(nbrCorr / len(outputs))
 
 
-acc()
+main()

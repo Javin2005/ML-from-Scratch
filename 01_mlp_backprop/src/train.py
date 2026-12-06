@@ -2,8 +2,8 @@ import numpy as np
 from mlp import *
 
 def train():
-    inputs = np.load("../data/allData.npy")
-    labels = np.load("../data/allLabels.npy")
+    inputs = np.load("../../data/mnist/allData.npy")
+    labels = np.load("../../data/mnist/allLabels.npy")
     mlp = MLP()
 
     mlp.importWeights()
@@ -29,7 +29,7 @@ def train():
     accuracy = nbrCorrect / len(labels)
     mlp.exportWeights()
 
-    with open("costAndAcc.txt", "a") as file:
+    with open("../results/costAndAcc.txt", "a") as file:
         file.write(str(averageCost) + " " + str(accuracy) + "\n")
 
 

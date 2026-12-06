@@ -10,8 +10,8 @@ X_test = X_test.reshape(10000, 784)
 X_train = X_train.astype(np.float32) / 255.0
 X_test = X_test.astype(np.float32) / 255.0
 
-np.save("allData.npy", X_train)
-np.save("allLabels.npy", y_train)
+np.save("../data/mnist/allData.npy", X_train)
+np.save("../data/mnist/allLabels.npy", y_train)
 
-np.save("testingData.npy", X_test)
-np.save("testingLabel.npy", y_test)
+np.save("../data/mnist/testingData.npy", X_test)
+np.save("../data/mnist/testingLabel.npy", y_test)

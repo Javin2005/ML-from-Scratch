@@ -41,12 +41,12 @@ class MLP:
 
     def importWeights(self):
         for i in range(3):
-            self.weights[i] = np.load("./weights/weight" + str(i+1) + ".npy")
+            self.weights[i] = np.load("../results/weights/weight" + str(i+1) + ".npy")
 
 
     def exportWeights(self):
         for i in range(3):
-            np.save("./weights/weight" + str(i+1) + ".npy", self.weights[i])
+            np.save("../results/weights/weight" + str(i+1) + ".npy", self.weights[i])
 
 
     def calcGradient(self, expected):
