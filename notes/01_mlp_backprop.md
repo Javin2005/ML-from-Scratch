@@ -28,7 +28,7 @@ First we define a grid 28*28 that represents the image. This gives us 784 pixels
 |Output blame| $\delta_2$ = p - y| 10| softmax + cross-entropy|
 |W2 gradient| dW2 = $\delta_2$*a1^T| 10*128| rule 1: blame * input it saw|
 |b2 gradient| db2 = $\delta_2$| 10| bias saw a constant 1|
-|blame to hidden| da1 = W2^T *$\delta_2$| 128| rule 2: pass blame back|
+|blame to hidden| da1 = W2^T *$\delta_2$| 128| rule 2: pass blame back|%
 |Through ReLU| $\delta_1$ = da1 $\odot$ ReLU'(z1)| 128| slope; 1 when z1 > 0 else 0|
 |W1 gradient| dW1 = $\delta_1$ * x^T| 128*784| rule 1|
 |b1 graident| db1 = $\delta_1$| 128| bias saw 1|
@@ -42,22 +42,22 @@ We will train using mini batches. Since MINST gives multiple thousands of images
 *mini batches forward*
 |Step|Math|Shape|
 |----|----|----|
-|Input|X = B images as a columns| 784*B|
-|Layer 1|Z1 = W1 * X + b1| 128*B|
-|Activation|A1 = ReLU(Z1)|128*B|
-|Layer 2|Z2=W2 * A1 + b2| 10*B|
-|Softmax| P = softmax of each column| 10*B|
+|Input|X = B images as a columns| B*784|
+|Layer 1|Z1 = W1 * X + b1| B*128|
+|Activation|A1 = ReLU(Z1)|B*128|
+|Layer 2|Z2=W2 * A1 + b2| B*10|
+|Softmax| P = softmax of each column| B*10|
 |Loss| the average of -ln(p[correct]) over the B images| 1|
 
 *mini batches backward*
 |Step|Math|Shape|Which rule|
 |----|----|-----|-----------|
-|Output blame| $\delta_2$ = (P - Y)/B| 10*B| Y = one-hot answers as comuns;/B because the loss is average over the B images|
+|Output blame| $\delta_2$ = (P - Y)/B| B*10| Y = one-hot answers as comuns;/B because the loss is average over the B images|
 |W2 gradient| dW2 = $\delta_2$*a1^T| 10*128| rule 1: blame * input it saw|
-|b2 gradient| db2 = sum $/delta_2$ over the B columns| 10| the one explicit sum|
-|blame to hidden| da1 = W2^T *$\delta_2$| 128*B| rule 2: pass blame back|
-|Through ReLU| $\delta_1$ = da1 $\odot$ ReLU'(z1)| 128 * B| slope; 1 when z1 > 0 else 0|
-|W1 gradient| dW1 = $\delta_1$ * x^T| 128*784| It sums over batch auto|
-|b1 graident| db1 = sum of $/delta_1$, over the B columns| 128| bias saw 1|
+|b2 gradient| db2 = sum $/delta_2$ down the rows| 10| the one explicit sum|
+|blame to hidden| da1 = W2^T *$\delta_2$| B*128| rule 2: pass blame back|
+|Through ReLU| $\delta_1$ = da1 $\odot$ ReLU'(z1)| B*128| slope; 1 when z1 > 0 else 0|
+|W1 gradient| dW1 = $\delta_1$ * x^T| 784*128| It sums over batch auto|
+|b1 graident| db1 = sum of $/delta_1$, over the B row| 128| bias saw 1|
 
 - Since the MNIST data comes as rows of images we will transpose the batch data at the start. 
