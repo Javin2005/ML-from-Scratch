@@ -222,6 +222,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-*.pt/
+*.pt
 .venv/
 data/
+# Project-specific
+# local PDF copies of papers (some are not redistributable)
+papers/
+# saved model weights / arrays
+checkpoints/
+*.npz
+# macOS
+.DS_Store

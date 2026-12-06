@@ -1,0 +1,16 @@
+# Makes `common/` importable from every project folder.
+# Install once inside the venv with:  pip install -e .
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-from-scratch"
+version = "0.0.1"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["common"]
+
+[tool.pytest.ini_options]
+testpaths = ["01_mlp_backprop/tests", "02_autograd/tests", "03_cnn_resnet/tests", "04_transformer/tests", "05_extension/tests"]
