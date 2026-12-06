@@ -35,3 +35,29 @@ First we define a grid 28*28 that represents the image. This gives us 784 pixels
 
 - The we update the Weights with Weight <- Weight - learning rate * dW for both layers.
 - The bias is updated with bias <- bias - learning rate * db
+
+*How to train*
+We will train using mini batches. Since MINST gives multiple thousands of images if you changed the weights and biases each time you saw a image a bad image might oush the values the wrong direction.If you instead do all the images immediatly and then update the weights and biases it will be to slow since each pass will only nudge the values once will it is super exakt and you will have to do a lot of passes which makes it to slow. The perfekt middle ground is mini batches. Where we choose a certain amount of images and update the weights  and biases on this amount of images. Which gives us a more exakt nudge just looking at one image whilst also speeding up the training. 
+
+*mini batches forward*
+|Step|Math|Shape|
+|----|----|----|
+|Input|X = B images as a columns| 784*B|
+|Layer 1|Z1 = W1 * X + b1| 128*B|
+|Activation|A1 = ReLU(Z1)|128*B|
+|Layer 2|Z2=W2 * A1 + b2| 10*B|
+|Softmax| P = softmax of each column| 10*B|
+|Loss| the average of -ln(p[correct]) over the B images| 1|
+
+*mini batches backward*
+|Step|Math|Shape|Which rule|
+|----|----|-----|-----------|
+|Output blame| $\delta_2$ = (P - Y)/B| 10*B| Y = one-hot answers as comuns;/B because the loss is average over the B images|
+|W2 gradient| dW2 = $\delta_2$*a1^T| 10*128| rule 1: blame * input it saw|
+|b2 gradient| db2 = sum $/delta_2$ over the B columns| 10| the one explicit sum|
+|blame to hidden| da1 = W2^T *$\delta_2$| 128*B| rule 2: pass blame back|
+|Through ReLU| $\delta_1$ = da1 $\odot$ ReLU'(z1)| 128 * B| slope; 1 when z1 > 0 else 0|
+|W1 gradient| dW1 = $\delta_1$ * x^T| 128*784| It sums over batch auto|
+|b1 graident| db1 = sum of $/delta_1$, over the B columns| 128| bias saw 1|
+
+- Since the MNIST data comes as rows of images we will transpose the batch data at the start. 
