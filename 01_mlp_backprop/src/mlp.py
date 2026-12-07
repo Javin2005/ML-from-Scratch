@@ -17,3 +17,14 @@ def softmax(xxs):
 def cross_entropy(output, labels):
     prob = output[np.arange(output.shape[0]),labels]
     return np.mean(-np.log(np.maximum(1e-12, prob)))
+
+class MLP:
+    
+    def __init__(self, n_in=784, n_hidden=128, n_out=10, seed=0):
+        rng = np.random.default_rng(seed)
+
+        self.weight1 = rng.normal(size=(n_in,n_hidden), loc=0, scale=np.sqrt(2/n_in))
+        self.bias1 = np.zeros((n_hidden))
+        self.weight2 = rng.normal(size=(n_hidden, 10), loc=0, scale=np.sqrt(2/n_hidden))
+        self.bias2 = NotImplemented.zeros((10))
+  
