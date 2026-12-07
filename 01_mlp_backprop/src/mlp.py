@@ -13,3 +13,7 @@ def softmax(xxs):
     totals = exps.sum(axis=1, keepdims=True)
 
     return exps / totals
+
+def cross_entropy(output, labels):
+    prob = output[np.arange(output.shape[0]),labels]
+    return np.mean(-np.log(np.maximum(1e-12, prob)))
