@@ -25,9 +25,15 @@ class MLP:
 
         self.weight1 = rng.normal(size=(n_in,n_hidden), loc=0, scale=np.sqrt(2/n_in))
         self.bias1 = np.zeros((n_hidden))
-        self.weight2 = rng.normal(size=(n_hidden, 10), loc=0, scale=np.sqrt(2/n_hidden))
-        self.bias2 = np.zeros((10))
+        self.weight2 = rng.normal(size=(n_hidden, n_out), loc=0, scale=np.sqrt(2/n_hidden))
+        self.bias2 = np.zeros((n_out))
+        
+    
   
     def forward(self, X):
-        z1 = self.weight1 @ X + self.bias1
-        
+        self.X = X
+        self.Z1 = self.X @ self.weight1 + self.bias1
+        self.A1 = relu(self.Z1)
+        self.Z2 = self.A1 @ self.weight2 + self.bias2
+        self.P = softmax(self.Z2)
+        return self.P
